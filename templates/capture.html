@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block content %}
+<div id="tsharkStatusBanner" class="alert alert-info">Checking TShark installation and capture interfaces...</div>
+
+<section class="grid-2">
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h3 class="card-title">Isolated Lab Packet Capture (TShark)</h3>
+        <p class="card-subtitle">Select an authorized lab interface and capture traffic directly to PCAP</p>
+      </div>
+    </div>
+    <form id="captureForm" style="display:flex;flex-direction:column;gap:1rem;">
+      <div class="form-group">
+        <label for="interfaceSelect">Network Interface</label>
+        <select id="interfaceSelect" required></select>
+      </div>
+
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="captureNameInput">Capture Label</label>
+          <input type="text" id="captureNameInput" value="lab_capture" maxlength="40" required>
+        </div>
+        <div class="form-group">
+          <label for="durationInput">Max Duration (seconds)</label>
+          <input type="number" id="durationInput" value="60" min="5" max="600" required>
+        </div>
+        <div class="form-group">
+          <label for="packetLimitInput">Packet Limit</label>
+          <input type="number" id="packetLimitInput" value="5000" min="10" max="50000" required>
+        </div>
+      </div>
+
+      <label class="checkbox-row">
+        <input type="checkbox" id="labAuthorizedCheck">
+        <span>
+          <strong>Authorization Confirmation:</strong> I confirm this interface is part of an isolated, explicitly authorized lab network and will not be used to capture unauthorized traffic.
+        </span>
+      </label>
+
+      <div class="btn-row">
+        <button type="submit" id="startCaptureBtn" class="btn btn-primary">Start Capture</button>
+        <button type="button" id="stopCaptureBtn" class="btn btn-danger" disabled>Stop Capture</button>
+        <button type="button" id="analyzeCapturedBtn" class="btn btn-secondary" disabled>Analyze Captured PCAP</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h3 class="card-title">Live Capture Telemetry</h3>
+        <p class="card-subtitle">Real-time statistics updated from TShark PCAP output</p>
+      </div>
+    </div>
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Capture State</div>
+        <div class="kpi-value" id="liveRunningState">IDLE</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Packets Written</div>
+        <div class="kpi-value" id="livePacketCount">0</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">PCAP Size</div>
+        <div class="kpi-value" id="liveFileSize">0 B</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Elapsed Time</div>
+        <div class="kpi-value" id="liveElapsed">0s</div>
+      </div>
+    </div>
+    <div class="alert alert-info">
+      <span>Output PCAP File: <strong class="mono" id="liveOutputFile">-</strong></span>
+    </div>
+  </div>
+</section>
+{% endblock %}
+

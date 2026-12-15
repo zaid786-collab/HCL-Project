@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ page_title }} | NetPulse Lab Analyzer</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script src="{{ url_for('static', filename='js/chart.umd.min.js') }}"></script>
+</head>
+<body data-page="{{ active_page }}">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
+      <div class="brand">
+        <div class="brand-mark">NP</div>
+        <div class="brand-text">
+          <h1>NetPulse Analyzer</h1>
+          <span>HCL Cyber Lab</span>
+        </div>
+      </div>
+
+      <div>
+        <div class="nav-section-label">Monitoring &amp; Capture</div>
+        <ul class="nav-list">
+          <li>
+            <a class="nav-link {% if active_page == 'dashboard' %}active{% endif %}" href="{{ url_for('dashboard_page') }}">
+              <span>Dashboard</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link {% if active_page == 'capture' %}active{% endif %}" href="{{ url_for('capture_page') }}">
+              <span>Live Packet Capture</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link {% if active_page == 'pcap_analysis' %}active{% endif %}" href="{{ url_for('pcap_analysis_page') }}">
+              <span>PCAP File Analysis</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="nav-section-label">Traffic Intelligence</div>
+        <ul class="nav-list">
+          <li>
+            <a class="nav-link {% if active_page == 'protocols' %}active{% endif %}" href="{{ url_for('protocols_page') }}">
+              <span>Protocol Analysis</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link {% if active_page == 'endpoints' %}active{% endif %}" href="{{ url_for('endpoints_page') }}">
+              <span>Endpoint Analysis</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link {% if active_page == 'security' %}active{% endif %}" href="{{ url_for('security_page') }}">
+              <span>Security Indicators</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link {% if active_page == 'reports' %}active{% endif %}" href="{{ url_for('reports_page') }}">
+              <span>Reports</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="sidebar-footer">
+        <strong>Authorized Lab Use Only</strong>
+        Capture restricted to isolated, explicitly authorized lab interfaces. Offline PCAP analysis is always available.
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle sidebar">Menu</button>
+          <h2 class="page-heading">{{ page_title }}</h2>
+        </div>
+        <div class="topbar-right">
+          <span class="status-pill source" id="activeSourceBadge" title="Currently analyzed PCAP dataset">
+            Source: {{ active_source or 'None loaded' }}
+          </span>
+          <span class="status-pill {% if capture_running %}live{% endif %}" id="captureStatusBadge">
+            <span class="dot"></span>
+            <span id="captureStatusText">{{ 'Capturing Live' if capture_running else 'Capture Idle' }}</span>
+          </span>
+        </div>
+      </header>
+
+      <main class="content-container">
+        <div id="globalAlertArea" aria-live="polite"></div>
+        {% block content %}{% endblock %}
+      </main>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>
+

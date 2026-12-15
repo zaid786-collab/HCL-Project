@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="kpi-grid" aria-label="Traffic overview metrics">
+  <div class="kpi-card">
+    <div class="kpi-label">Total Packets Captured</div>
+    <div class="kpi-value" id="kpiTotalPackets">0</div>
+    <div class="kpi-sub" id="kpiDuration">Duration: 0s</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Total Data Transferred</div>
+    <div class="kpi-value" id="kpiTotalBytes">0 B</div>
+    <div class="kpi-sub">Cumulative frame payload &amp; headers</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Unique IP Addresses</div>
+    <div class="kpi-value" id="kpiUniqueIps">0</div>
+    <div class="kpi-sub">Distinct source &amp; destination hosts</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Unique Protocols</div>
+    <div class="kpi-value" id="kpiUniqueProtocols">0</div>
+    <div class="kpi-sub">Identified L3/L4/L7 protocols</div>
+  </div>
+</section>
+
+<section class="grid-2">
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h3 class="card-title">Protocol Distribution</h3>
+        <p class="card-subtitle">Share of packets by identified protocol</p>
+      </div>
+      <a href="{{ url_for('protocols_page') }}" class="btn btn-secondary" style="padding:0.35rem 0.7rem;font-size:0.78rem;">View Details</a>
+    </div>
+    <div class="chart-box">
+      <canvas id="protocolChart"></canvas>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h3 class="card-title">Traffic Volume Timeline</h3>
+        <p class="card-subtitle">Packet rate across capture time buckets</p>
+      </div>
+    </div>
+    <div class="chart-box">
+      <canvas id="timelineChart"></canvas>
+    </div>
+  </div>
+</section>
+
+<section class="grid-2">
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h3 class="card-title">Top Communicating IP Addresses</h3>
+        <p class="card-subtitle">Sent vs. received packet distribution</p>
+      </div>
+      <a href="{{ url_for('endpoints_page') }}" class="btn btn-secondary" style="padding:0.35rem 0.7rem;font-size:0.78rem;">Endpoints</a>
+    </div>
+    <div class="chart-box">
+      <canvas id="topIpsChart"></canvas>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h3 class="card-title">Top Destination Ports</h3>
+        <p class="card-subtitle">Most targeted service ports</p>
+      </div>
+    </div>
+    <div class="chart-box">
+      <canvas id="topPortsChart"></canvas>
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <div class="card-header">
+    <div>
+      <h3 class="card-title">Potential Security Indicators</h3>
+      <p class="card-subtitle">Rule-based observations requiring verification (not confirmed attacks)</p>
+    </div>
+    <a href="{{ url_for('security_page') }}" class="btn btn-secondary" style="padding:0.35rem 0.7rem;font-size:0.78rem;">All Indicators</a>
+  </div>
+  <div id="dashboardIndicatorsList"></div>
+</section>
+
+<section class="card">
+  <div class="card-header">
+    <div>
+      <h3 class="card-title">Recent Packet Activity</h3>
+      <p class="card-subtitle">Metadata-only inspection (payload contents hidden for privacy)</p>
+    </div>
+    <div class="toolbar">
+      <input type="search" id="packetSearch" placeholder="Search IP, port, info..." aria-label="Search recent packets">
+      <select id="packetProtocolFilter" aria-label="Filter by protocol">
+        <option value="">All Protocols</option>
+      </select>
+    </div>
+  </div>
+  <div class="table-wrapper" tabindex="0" role="region" aria-label="Recent packet activity table">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Timestamp</th>
+          <th>Source</th>
+          <th>Destination</th>
+          <th>Protocol</th>
+          <th>Length</th>
+          <th>Summary</th>
+        </tr>
+      </thead>
+      <tbody id="recentPacketsBody"></tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
+

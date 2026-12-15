@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="kpi-grid" id="tcpPatternsStats" aria-label="TCP connection pattern summary"></section>
+
+<section class="kpi-grid" id="flowDirectionStats" aria-label="East-West vs North-South traffic visibility"></section>
+
+<section class="grid-2">
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h3 class="card-title">Incoming vs. Outgoing Traffic by Host</h3>
+        <p class="card-subtitle">Packet distribution sent vs. received per IP address</p>
+      </div>
+    </div>
+    <div class="chart-box">
+      <canvas id="ipDirectionChart"></canvas>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h3 class="card-title">DNS Query Activity</h3>
+        <p class="card-subtitle">Most frequently queried domain names observed</p>
+      </div>
+    </div>
+    <div class="table-wrapper" tabindex="0" role="region" aria-label="DNS query activity table">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Queried Domain</th>
+            <th>Query Count</th>
+          </tr>
+        </thead>
+        <tbody id="dnsDomainsBody"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <div class="card-header">
+    <div>
+      <h3 class="card-title">Endpoint Communication Table</h3>
+      <p class="card-subtitle">Source/Destination IPs, ports, protocols, packet counts, and transferred bytes</p>
+    </div>
+    <div class="toolbar">
+      <input type="search" id="endpointSearch" placeholder="Search IP or port..." aria-label="Search endpoints">
+      <select id="endpointProtoFilter" aria-label="Filter endpoints by protocol">
+        <option value="">All Protocols</option>
+      </select>
+    </div>
+  </div>
+  <div class="table-wrapper" tabindex="0" role="region" aria-label="Endpoint communication table">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Source IP</th>
+          <th>Destination IP</th>
+          <th>Src Port</th>
+          <th>Dst Port</th>
+          <th>Protocol</th>
+          <th>Packets</th>
+          <th>Total Bytes</th>
+        </tr>
+      </thead>
+      <tbody id="endpointsTableBody"></tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
+

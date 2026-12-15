@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="grid-2">
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h3 class="card-title">Upload PCAP / PCAPNG File</h3>
+        <p class="card-subtitle">Validated offline packet analysis without live interface access</p>
+      </div>
+    </div>
+    <form id="pcapUploadForm" style="display:flex;flex-direction:column;gap:1rem;">
+      <div class="dropzone" id="pcapDropzone">
+        <p style="margin:0 0 0.75rem 0;color:var(--text-secondary);">
+          Drag and drop a <code>.pcap</code> or <code>.pcapng</code> file here, or choose from disk
+        </p>
+        <input type="file" id="pcapFileInput" accept=".pcap,.pcapng">
+      </div>
+      <div class="btn-row">
+        <button type="submit" class="btn btn-primary">Upload &amp; Analyze PCAP</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h3 class="card-title">Available PCAP Captures</h3>
+        <p class="card-subtitle">Saved captures in <code>captures/</code> directory</p>
+      </div>
+    </div>
+    <div class="table-wrapper" tabindex="0" role="region" aria-label="Saved PCAP files table">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Filename</th>
+            <th>Size</th>
+            <th>Packets</th>
+            <th>Modified</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="savedCapturesBody"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <div class="card-header">
+    <div>
+      <h3 class="card-title">Packet Metadata Explorer</h3>
+      <p class="card-subtitle">Filter packets from the currently active PCAP file</p>
+    </div>
+    <div class="toolbar">
+      <input type="search" id="explorerSearch" placeholder="Search IP or summary..." aria-label="Search explorer packets">
+      <select id="explorerProto" aria-label="Filter explorer by protocol">
+        <option value="">All Protocols</option>
+      </select>
+    </div>
+  </div>
+  <div class="table-wrapper" tabindex="0" role="region" aria-label="Packet metadata explorer table">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Timestamp</th>
+          <th>Source</th>
+          <th>Destination</th>
+          <th>Protocol</th>
+          <th>TCP Flags</th>
+          <th>Length</th>
+          <th>Summary</th>
+        </tr>
+      </thead>
+      <tbody id="explorerPacketsBody"></tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
+

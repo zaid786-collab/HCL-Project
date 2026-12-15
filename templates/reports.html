@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <div class="card-header">
+    <div>
+      <h3 class="card-title">Generate Structured PDF Analysis Report</h3>
+      <p class="card-subtitle">Creates a downloadable PDF compiled directly from the active analyzed PCAP dataset</p>
+    </div>
+    <button type="button" id="generateReportBtn" class="btn btn-primary">Generate PDF Report</button>
+  </div>
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">Active Dataset</div>
+      <div class="kpi-value" id="reportSourceName" style="font-size:1.05rem;">-</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Packets Included</div>
+      <div class="kpi-value" id="reportPackets">0</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Data Volume</div>
+      <div class="kpi-value" id="reportBytes">0 B</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Security Indicators</div>
+      <div class="kpi-value" id="reportIndicators">0</div>
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <div class="card-header">
+    <div>
+      <h3 class="card-title">Generated PDF Reports</h3>
+      <p class="card-subtitle">Saved in <code>reports/</code> and ready for academic/internship submission</p>
+    </div>
+  </div>
+  <div class="table-wrapper" tabindex="0" role="region" aria-label="Generated PDF reports table">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Report Filename</th>
+          <th>File Size</th>
+          <th>Generated At</th>
+          <th>Download</th>
+        </tr>
+      </thead>
+      <tbody id="reportsListBody"></tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
+

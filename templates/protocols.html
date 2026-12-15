@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="grid-2">
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h3 class="card-title">Application &amp; Network Protocol Distribution</h3>
+        <p class="card-subtitle">Categorized across TCP, UDP, DNS, HTTP, HTTPS/TLS, ICMP, ARP, DHCP, SSH</p>
+      </div>
+    </div>
+    <div class="chart-box">
+      <canvas id="protoDoughnutChart"></canvas>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h3 class="card-title">Transport Layer Breakdown</h3>
+        <p class="card-subtitle">Packet counts by underlying transport protocol</p>
+      </div>
+    </div>
+    <div class="chart-box">
+      <canvas id="transportBarChart"></canvas>
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <div class="card-header">
+    <div>
+      <h3 class="card-title">Protocol Statistics Table</h3>
+      <p class="card-subtitle">Packet volume, byte totals, and relative traffic percentage</p>
+    </div>
+  </div>
+  <div class="table-wrapper" tabindex="0" role="region" aria-label="Protocol statistics table">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Protocol</th>
+          <th>Packet Count</th>
+          <th>Total Data</th>
+          <th>Share (%)</th>
+        </tr>
+      </thead>
+      <tbody id="protocolTableBody"></tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
+

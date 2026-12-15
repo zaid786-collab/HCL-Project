@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+captures/*.pcap
+captures/*.pcapng
+!captures/sample_lab_traffic.pcap
+reports/*.pdf
+.DS_Store
+Thumbs.db
+

@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="alert alert-warning" role="note">
+  <span id="secDisclaimer">
+    Heuristic rules highlight potential security indicators based on traffic metadata thresholds. These observations are not confirmed attacks.
+  </span>
+</div>
+
+<section class="kpi-grid" aria-label="Security indicator summary">
+  <div class="kpi-card">
+    <div class="kpi-label">Total Indicators</div>
+    <div class="kpi-value" id="secTotalCount">0</div>
+    <div class="kpi-sub">Potential anomalies flagged</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">High Severity</div>
+    <div class="kpi-value" id="secHighCount">0</div>
+    <div class="kpi-sub">Prioritize lab verification</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Medium Severity</div>
+    <div class="kpi-value" id="secMediumCount">0</div>
+    <div class="kpi-sub">Moderate threshold triggers</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Low Severity</div>
+    <div class="kpi-value" id="secLowCount">0</div>
+    <div class="kpi-sub">Informational port/service notes</div>
+  </div>
+</section>
+
+<section class="card">
+  <div class="card-header">
+    <div>
+      <h3 class="card-title">Detected Potential Security Indicators</h3>
+      <p class="card-subtitle">Every finding is labeled as a Potential Security Indicator requiring analyst validation</p>
+    </div>
+    <div class="toolbar">
+      <input type="search" id="securitySearch" placeholder="Search category, IP..." aria-label="Search indicators">
+      <select id="severityFilter" aria-label="Filter by severity">
+        <option value="">All Severities</option>
+        <option value="High">High</option>
+        <option value="Medium">Medium</option>
+        <option value="Low">Low</option>
+      </select>
+    </div>
+  </div>
+  <div class="table-wrapper" tabindex="0" role="region" aria-label="Security indicators table">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Severity</th>
+          <th>Category &amp; Classification</th>
+          <th>MITRE ATT&amp;CK</th>
+          <th>Endpoints</th>
+          <th>Observed Metric</th>
+          <th>Observation</th>
+          <th>Verification Step</th>
+        </tr>
+      </thead>
+      <tbody id="securityTableBody"></tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
+
