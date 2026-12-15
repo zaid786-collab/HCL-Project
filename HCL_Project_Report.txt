@@ -1,0 +1,153 @@
+================================================================================
+              HCL CYBERSECURITY INTERNSHIP / ACADEMIC PROJECT REPORT
+================================================================================
+
+Project Title   : Network Traffic Capture and Analysis System
+Student Name    : Mohammad Zaid Khan
+Roll No         : 2500320100718
+Program / Batch : ABES_OND26_2nd year_Cyber Analyst_CSE2_Batch 04
+GitHub Repo     : https://github.com/zaid786-collab/HCL-Project
+Git Clone URL   : https://github.com/zaid786-collab/HCL-Project.git
+Latest Commit   : 0bca23b4f2b2aaacf631ff844b8562bbf8696eb1 (branch: main)
+
+--------------------------------------------------------------------------------
+1. PROJECT SUMMARY
+--------------------------------------------------------------------------------
+The Network Traffic Capture and Analysis System is a full-stack cybersecurity
+monitoring and packet analysis web application developed for isolated,
+authorized lab networks and offline PCAP/PCAPNG investigation. Built using
+Python, TShark, Scapy, Pandas, Flask, Chart.js, and ReportLab, the system
+captures live network traffic (when TShark/Npcap is available) or ingests
+uploaded PCAP files, classifies network and application protocols, profiles
+endpoint communications and traffic patterns, detects rule-based and
+behavioral potential security indicators mapped to MITRE ATT&CK techniques,
+and exports structured multi-section PDF analysis reports.
+
+--------------------------------------------------------------------------------
+2. TECHNOLOGY STACK
+--------------------------------------------------------------------------------
+- Core Language        : Python 3.11
+- Packet Capture       : TShark (Wireshark CLI) via safe subprocess execution
+- Packet Parsing       : Scapy (PcapReader)
+- Data Analytics       : Pandas
+- Backend Framework    : Flask + Werkzeug
+- Frontend UI          : HTML5, CSS3 (dark cybersecurity theme), JavaScript
+- Data Visualization   : Chart.js (bundled locally for air-gapped lab use)
+- PDF Generation       : ReportLab
+- Automated Testing    : Pytest
+
+--------------------------------------------------------------------------------
+3. SYSTEM ARCHITECTURE & MODULES
+--------------------------------------------------------------------------------
+- app.py
+  Flask web server hosting 7 dashboard pages and REST APIs (/api/health,
+  /api/analysis, /api/captures, /api/capture/*, /api/pcap/*, /api/reports/*),
+  with thread-safe active dataset storage (AnalysisStore), upload extension
+  and magic-byte validation, and path-traversal protection.
+
+- capture.py
+  TShark discovery, interface enumeration (`tshark -D`), optional administrator
+  allowlist (`ALLOWED_CAPTURE_INTERFACES`), mandatory explicit lab authorization
+  enforcement, `shell=False` subprocess execution, fast PCAP packet counting,
+  and graceful fallback to offline analysis when TShark is absent.
+
+- analyzer.py
+  Validates PCAP/PCAPNG headers and size limits (100 MB cap), parses packet
+  metadata without exposing raw payload contents, and classifies protocols:
+  TCP, UDP, DNS, HTTP, HTTPS / TLS, ICMP, ARP, DHCP, SSH, SMB, RDP, SMTP,
+  and Other. Computes overall capture statistics using Pandas.
+
+- endpoint_analysis.py
+  Extracts 5-tuple endpoint communication tables (Source IP, Destination IP,
+  Source Port, Destination Port, Protocol, Packet Count, Total Bytes), top
+  source/destination IPs, incoming vs. outgoing traffic per host, East-West
+  (internal <-> internal) vs. North-South (internal <-> external) visibility,
+  top ports with service labels, TCP handshake/RST breakdown, DNS query
+  activity, and dynamic time-bucketed traffic volume timelines.
+
+- security_detection.py
+  Implements rule-based and behavioral heuristics with MITRE ATT&CK mappings
+  (all findings explicitly labeled as "Potential Security Indicator (Not a
+  Confirmed Attack)"):
+    * High Packet Frequency / Traffic Spikes (T1498)
+    * Repeated Connection Attempts & Multi-Port Probing (T1046, T1110)
+    * Lateral Movement Signals on SMB/RDP/SSH/WinRM (T1021)
+    * Unusual / Non-Standard Port Activity (T1571)
+    * Excessive ICMP Traffic / Ping Sweeps (T1018)
+    * Repeated DNS Queries & DNS Tunneling Indicators (T1071.004)
+    * Periodic Beaconing Patterns (T1071)
+    * Potential Outbound Data Exfiltration Volume (T1048)
+    * Elevated TCP RST & ARP Churn (T1046, T1557.002)
+
+- report_generator.py
+  Generates downloadable ReportLab PDF reports in `reports/` directly from
+  real analyzed PCAP data, covering Project Overview, Capture Duration and
+  Statistics, Protocol Distribution (+ Bar Chart), Endpoint Analysis,
+  Communication Patterns, East-West/North-South Visibility, Potential Security
+  Indicators & MITRE ATT&CK Mapping, Key Observations, Containment/Mitigation
+  Actions, and Prevention Recommendations.
+
+- sample_traffic.py & captures/sample_lab_traffic.pcap
+  Synthetic isolated-lab PCAP generator producing 188 packets (15,166 bytes)
+  across 28 unique IP addresses and 12 protocols (ARP, DHCP, DNS, HTTP,
+  HTTPS / TLS, ICMP, RDP, SMB, SMTP, SSH, TCP, UDP), triggering 16 potential
+  security indicators (4 High, 6 Medium, 6 Low) for immediate offline demo.
+
+--------------------------------------------------------------------------------
+4. FRONTEND DASHBOARD PAGES
+--------------------------------------------------------------------------------
+1. Dashboard (/)               : 4 KPI cards, Protocol Distribution doughnut,
+                                 Traffic Volume Timeline, Top Communicating IPs,
+                                 Top Destination Ports, Security Indicators
+                                 preview, and searchable Recent Packet Activity.
+2. Live Packet Capture         : TShark availability check, interface selector,
+   (/capture)                    lab authorization checkbox, Start/Stop buttons,
+                                 and live packet/size telemetry.
+3. PCAP File Analysis          : Drag-and-drop validated .pcap/.pcapng upload,
+   (/pcap-analysis)              saved captures list, and packet explorer.
+4. Protocol Analysis           : Protocol & transport charts and detailed share
+   (/protocols)                  statistics table.
+5. Endpoint Analysis           : TCP handshake metrics, East-West vs. North-South
+   (/endpoints)                  cards, sent/received host chart, DNS query table,
+                                 and searchable 5-tuple endpoint table.
+6. Security Indicators         : Severity summary cards, analyst disclaimer, and
+   (/security)                   filterable table with MITRE ATT&CK mappings.
+7. Reports (/reports)          : Active dataset preview, one-click PDF report
+                                 generation, and downloadable PDF archive.
+
+--------------------------------------------------------------------------------
+5. SECURITY, RELIABILITY & TESTING
+--------------------------------------------------------------------------------
+- Security Controls:
+    * Capture restricted to explicitly authorized lab interfaces.
+    * No credential harvesting, packet injection, deauthentication, or exploit
+      capabilities included.
+    * Raw packet payloads are not exposed in UI tables or PDF reports.
+    * Subprocess commands use argument lists (`shell=False`) with validated IDs.
+    * Uploaded PCAP files are sanitized via `secure_filename`, extension-checked,
+      magic-byte validated, and never executed.
+
+- Automated Verification (`pytest`):
+  All 14 automated tests in `tests/` passed (14 passed in 5.27s):
+    * tests/test_capture.py           (5 tests)
+    * tests/test_analyzer.py          (2 tests)
+    * tests/test_endpoint_analysis.py (1 test)
+    * tests/test_security_detection.py(1 test)
+    * tests/test_report_generator.py  (1 test)
+    * tests/test_app.py               (4 tests)
+
+--------------------------------------------------------------------------------
+6. HOW TO RUN ON WINDOWS
+--------------------------------------------------------------------------------
+1. Clone repository:
+     git clone https://github.com/zaid786-collab/HCL-Project.git
+     cd HCL-Project
+2. Create virtual environment and install dependencies:
+     python -m venv .venv
+     .\.venv\Scripts\Activate.ps1
+     pip install -r requirements.txt
+3. Run the Flask application:
+     python app.py
+4. Open http://127.0.0.1:5000 in a web browser.
+
+================================================================================
